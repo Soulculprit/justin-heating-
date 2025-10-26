@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justin's Heating - Professional Heating & HVAC Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: #1a1a1a;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        .cta-button {
+            background: #ff6b35;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #e85a2a;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1a1a;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            color: #ff6b35;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            background: #667eea;
+            height: 400px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        /* Booking Section */
+        .booking {
+            padding: 80px 0;
+            background: #f8f9fa;
+            display: none;
+        }
+
+        .booking.active {
+            display: block;
+        }
+
+        .booking-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .booking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+        }
+
+        .step {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            border-bottom: 3px solid #ddd;
+            position: relative;
+        }
+
+        .step.active {
+            border-bottom-color: #ff6b35;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        .step.completed {
+            border-bottom-color: #28a745;
+        }
+
+        .booking-step-content {
+            display: none;
+        }
+
+        .booking-step-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .service-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .service-option {
+            padding: 1.5rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .service-option:hover {
+            border-color: #ff6b35;
+        }
+
+        .service-option.selected {
+            border-color: #ff6b35;
+            background: #fff5f2;
+        }
+
+        .date-time-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .time-slot {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .time-slot:hover {
+            border-color: #ff6b35;
+        }
+
+        .time-slot.selected {
+            border-color: #ff6b35;
+            background: #fff5f2;
+        }
+
+        .booking-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: #ff6b35;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .success-message h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-steps {
+                flex-direction: column;
+            }
+
+            .step {
+                border-bottom: none;
+                border-left: 3px solid #ddd;
+            }
+
+            .step.active {
+                border-left-color: #ff6b35;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">Justin's Heating</div>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="showSection('home')">Home</a></li>
+                <li><a href="#services" onclick="showSection('services')">Services</a></li>
+                <li><a href="#about" onclick="showSection('about')">About</a></li>
+                <li><a href="#contact" onclick="showSection('contact')">Contact</a></li>
+            </ul>
+            <button class="cta-button" onclick="showSection('booking')">Book Now</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Professional Heating & HVAC Services</h1>
+            <p>Keeping your home comfortable all year round</p>
+            <button class="cta-button" onclick="showSection('booking')" style="font-size: 1.2rem; padding: 1rem 2rem;">Schedule Service</button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Heating Installation</h3>
+                    <p>Professional installation of furnaces, boilers, and heat pumps. We work with all major brands and ensure your system is installed correctly for optimal performance.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Heating Repair</h3>
+                    <p>Fast, reliable repairs for all heating systems. Our experienced technicians diagnose and fix issues quickly to restore your comfort.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Maintenance & Tune-ups</h3>
+                    <p>Regular maintenance keeps your system running efficiently and prevents costly breakdowns. Schedule seasonal tune-ups to extend equipment life.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Emergency Service</h3>
+                    <p>24/7 emergency heating service when you need it most. We understand heating emergencies can't wait, especially in cold weather.</p>
+                </div>
+                <div class="service-card">
+                    <h3>HVAC Inspection</h3>
+                    <p>Comprehensive system inspections to identify potential issues before they become problems. Get peace of mind about your heating system.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Duct Cleaning</h3>
+                    <p>Improve air quality and system efficiency with professional duct cleaning. Remove dust, allergens, and debris from your HVAC system.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Justin's Heating</h2>
+                    <p>With over 15 years of experience in the heating and HVAC industry, Justin's Heating has become the trusted name for residential and commercial heating services.</p>
+                    <p>Our team of certified technicians is dedicated to providing top-quality service, honest pricing, and reliable solutions for all your heating needs.</p>
+                    <p>We pride ourselves on our commitment to customer satisfaction and our reputation for excellence in the community.</p>
+                    <button class="cta-button" onclick="showSection('booking')">Schedule Service Today</button>
+                </div>
+                <div class="about-image">
+                    [Professional Technician Image]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <h2 class="section-title">Book Your Service</h2>
+            <div class="booking-container">
+                <div class="booking-steps">
+                    <div class="step active" data-step="1">1. Select Service</div>
+                    <div class="step" data-step="2">2. Choose Date & Time</div>
+                    <div class="step" data-step="3">3. Your Information</div>
+                    <div class="step" data-step="4">4. Confirm</div>
+                </div>
+
+                <!-- Step 1: Select Service -->
+                <div class="booking-step-content active" data-step="1">
+                    <h3 style="margin-bottom: 2rem;">Select the service you need:</h3>
+                    <div class="service-options">
+                        <div class="service-option" onclick="selectService(this, 'Installation')">
+                            <h4>Installation</h4>
+                            <p>$150+</p>
+                        </div>
+                        <div class="service-option" onclick="selectService(this, 'Repair')">
+                            <h4>Repair</h4>
+                            <p>$100+</p>
+                        </div>
+                        <div class="service-option" onclick="selectService(this, 'Maintenance')">
+                            <h4>Maintenance</h4>
+                            <p>$85</p>
+                        </div>
+                        <div class="service-option" onclick="selectService(this, 'Emergency')">
+                            <h4>Emergency</h4>
+                            <p>$200+</p>
+                        </div>
+                        <div class="service-option" onclick="selectService(this, 'Inspection')">
+                            <h4>Inspection</h4>
+                            <p>$75</p>
+                        </div>
+                        <div class="service-option" onclick="selectService(this, 'Duct Cleaning')">
+                            <h4>Duct Cleaning</h4>
+                            <p>$125</p>
+                        </div>
+                    </div>
+                    <div class="booking-nav">
+                        <button class="btn-secondary" onclick="showSection('home')">Cancel</button>
+                        <button class="cta-button" onclick="nextStep(1)">Next</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Choose Date & Time -->
+                <div class="booking-step-content" data-step="2">
+                    <h3 style="margin-bottom: 1.5rem;">Select Date & Time:</h3>
+                    <div class="form-group">
+                        <label>Preferred Date:</label>
+                        <input type="date" id="serviceDate" min="" onchange="loadTimeSlots()">
+                    </div>
+                    <div class="form-group">
+                        <label>Available Time Slots:</label>
+                        <div class="date-time-grid" id="timeSlots">
+                            <!-- Time slots will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="booking-nav">
+                        <button class="btn-secondary" onclick="prevStep(2)">Back</button>
+                        <button class="cta-button" onclick="nextStep(2)">Next</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Your Information -->
+                <div class="booking-step-content" data-step="3">
+                    <h3 style="margin-bottom: 1.5rem;">Your Contact Information:</h3>
+                    <div class="form-group">
+                        <label>Full Name:</label>
+                        <input type="text" id="customerName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" id="customerEmail" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone:</label>
+                        <input type="tel" id="customerPhone" placeholder="(555) 123-4567" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address:</label>
+                        <input type="text" id="customerAddress" placeholder="123 Main St, City, State ZIP" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Additional Notes:</label>
+                        <textarea id="customerNotes" placeholder="Any specific concerns or details about your heating system..."></textarea>
+                    </div>
+                    <div class="booking-nav">
+                        <button class="btn-secondary" onclick="prevStep(3)">Back</button>
+                        <button class="cta-button" onclick="nextStep(3)">Next</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Confirm -->
+                <div class="booking-step-content" data-step="4">
+                    <div id="confirmationContent">
+                        <h3 style="margin-bottom: 2rem;">Confirm Your Booking:</h3>
+                        <div id="bookingSummary">
+                            <!-- Summary will be populated by JavaScript -->
+                        </div>
+                        <div class="booking-nav">
+                            <button class="btn-secondary" onclick="prevStep(4)">Back</button>
+                            <button class="cta-button" onclick="confirmBooking()">Confirm Booking</button>
+                        </div>
+                    </div>
+                    <div class="success-message" id="successMessage">
+                        <h3>✓ Booking Confirmed!</h3>
+                        <p>Thank you for choosing Justin's Heating. We've sent a confirmation email to your address.</p>
+                        <p>A technician will contact you 24 hours before your appointment.</p>
+                        <button class="cta-button" onclick="resetBooking()">Book Another Service</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-item">
+                        <strong>Phone</strong>
+                        <p>(555) 123-4567</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Email</strong>
+                        <p>info@justinsheating.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Address</strong>
+                        <p>123 Main Street<br>Your City, ST 12345</p>
+                    </div>
+                    <div class="contact-item">
+                        <strong>Hours</strong>
+                        <p>Monday - Friday: 8:00 AM - 6:00 PM<br>
+                        Saturday: 9:00 AM - 4:00 PM<br>
+                        Sunday: Closed<br>
+                        Emergency Service: 24/7</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 1.5rem;">Send Us a Message</h3>
+                    <form onsubmit="submitContactForm(event)">
+                        <div class="form-group">
+                            <label>Name:</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email:</label>
+                            <input type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message:</label>
+                            <textarea required></textarea>
+                        </div>
+                        <button type="submit" class="cta-button">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Justin's Heating. All rights reserved.</p>
+            <p>Licensed & Insured | Serving the Community Since 2010</p>
+        </div>
+    </footer>
+
+    <script>
+        // Booking state
+        let bookingData = {
+            service: '',
+            date: '',
+            time: '',
+            name: '',
+            email: '',
+            phone: '',
+            address: '',
+            notes: ''
+        };
+
+        let currentStep = 1;
+
+        // Set minimum date to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('serviceDate');
+            if (dateInput) {
+                dateInput.min = today;
+            }
+        });
+
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = ['home', 'services', 'about', 'booking', 'contact'];
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (section) {
+                    if (id === 'booking') {
+                        section.classList.remove('active');
+                    } else {
+                        section.style.display = 'none';
+                    }
+                }
+            });
+
+            // Show selected section
+            const selectedSection = document.getElementById(sectionId);
+            if (selectedSection) {
+                if (sectionId === 'booking') {
+                    selectedSection.classList.add('active');
+                } else {
+                    selectedSection.style.display = 'block';
+                }
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectService(element, serviceName) {
+            document.querySelectorAll('.service-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            bookingData.service = serviceName;
+        }
+
+        function loadTimeSlots() {
+            const timeSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM'];
+            const container = document.getElementById('timeSlots');
+            container.innerHTML = '';
+            
+            timeSlots.forEach(time => {
+                const slot = document.createElement('div');
+                slot.className = 'time-slot';
+                slot.textContent = time;
+                slot.onclick = function() {
+                    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+                    this.classList.add('selected');
+                    bookingData.time = time;
+                };
+                container.appendChild(slot);
+            });
+        }
+
+        function nextStep(step) {
+            // Validate current step
+            if (step === 1 && !bookingData.service) {
+                alert('Please select a service');
+                return;
+            }
+            if (step === 2) {
+                const date = document.getElementById('serviceDate').value;
+                if (!date || !bookingData.time) {
+                    alert('Please select both date and time');
+                    return;
+                }
+                bookingData.date = date;
+            }
+            if (step === 3) {
+                bookingData.name = document.getElementById('customerName').value;
+                bookingData.email = document.getElementById('customerEmail').value;
+                bookingData.phone = document.getElementById('customerPhone').value;
+                bookingData.address = document.getElementById('customerAddress').value;
+                bookingData.notes = document.getElementById('customerNotes').value;
+
+                if (!bookingData.name || !bookingData.email || !bookingData.phone || !bookingData.address) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+            }
+
+            if (step === 3) {
+                updateSummary();
+            }
+
+            // Move to next step
+            currentStep = step + 1;
+            updateStepDisplay();
+        }
+
+        function prevStep(step) {
+            currentStep = step - 1;
+            updateStepDisplay();
+        }
+
+        function updateStepDisplay() {
+            // Update step indicators
+            document.querySelectorAll('.step').forEach(s => {
+                const stepNum = parseInt(s.dataset.step);
+                s.classList.remove('active', 'completed');
+                if (stepNum === currentStep) {
+                    s.classList.add('active');
+                } else if (stepNum < currentStep) {
+                    s.classList.add('completed');
+                }
+            });
+
+            // Update step content
+            document.querySelectorAll('.booking-step-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            const activeContent = document.querySelector(`.booking-step-content[data-step="${currentStep}"]`);
+            if (activeContent) {
+                activeContent.classList.add('active');
+            }
+        }
+
+        function updateSummary() {
+            const summary = document.getElementById('bookingSummary');
+            const date = new Date(bookingData.date);
+            const formattedDate = date.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            summary.innerHTML = `
+                <div class="summary-item">
+                    <span>Service:</span>
+                    <span>${bookingData.service}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Date:</span>
+                    <span>${formattedDate}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Time:</span>
+                    <span>${bookingData.time}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Name:</span>
+                    <span>${bookingData.name}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Email:</span>
+                    <span>${bookingData.email}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Phone:</span>
+                    <span>${bookingData.phone}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Address:</span>
+                    <span>${bookingData.address}</span>
+                </div>
+                ${bookingData.notes ? `<div class="summary-item"><span>Notes:</span><span>${bookingData.notes}</span></div>` : ''}
+            `;
+        }
+
+        function confirmBooking() {
+            document.getElementById('confirmationContent').style.display = 'none';
+            document.getElementById('successMessage').classList.add('active');
+        }
+
+        function resetBooking() {
+            bookingData = {
+                service: '',
+                date: '',
+                time: '',
+                name: '',
+                email: '',
+                phone: '',
+                address: '',
+                notes: ''
+            };
+            currentStep = 1;
+            document.getElementById('confirmationContent').style.display = 'block';
+            document.getElementById('successMessage').classList.remove('active');
+            document.querySelectorAll('input, textarea').forEach(input => input.value = '');
+            document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+            updateStepDisplay();
+        }
+
+        function submitContactForm(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        }
+
+        // Initialize - show home section
+        showSection('home');
+    </script>
+</body>
+</html>
